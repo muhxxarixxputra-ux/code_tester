@@ -1,0 +1,54 @@
+# <?php
+// Logika untuk menangani state
+$step = isset($_POST['step']) ? $_POST['step'] : 'start';
+$jawaban_benar = "tetangga";
+$hasil = '';
+?>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz Seram</title>
+</head>
+<body style="text-align: center; margin-top: 50px; font-family: Arial, sans-serif;">
+
+<?php if ($step == 'start'): ?>
+    <h1>Selamat Datang di Quiz Seram</h1>
+    <form method="post">
+        <input type="hidden" name="step" value="question">
+        <button type="submit" style="padding: 10px 20px; font-size: 16px;">Start</button>
+    </form>
+
+<?php elseif ($step == 'question' && !isset($_POST['jawaban'])): ?>
+    <h2>Pertanyaan:</h2>
+    <p>siapa anomali usap dagu?</p>
+    <form method="post">
+        <input type="text" name="jawaban" required>
+        <input type="hidden" name="step" value="question">
+        <br><br>
+        <button type="submit">gw</button>
+    </form>
+
+<?php elseif (isset($_POST['jawaban'])): ?>
+    <?php
+        $jawaban_user = strtolower(trim($_POST['jawaban']));
+        $is_benar = ($jawaban_user === $jawaban_benar);
+    ?>
+
+    <?php if ($is_benar): ?>
+        <h2>Jawaban Benar!</h2>
+        <img src="kucing.jpeg" alt="Benar" width="300">
+    <?php else: ?>
+        <h2>Jawaban Salah! 😈</h2>
+        <img src="apakek.jpeg" alt="Setan" width="300">
+    <?php endif; ?>
+
+    <br><br>
+    <form method="post">
+        <input type="hidden" name="step" value="start">
+        <button type="submit">Coba Lagi</button>
+    </form>
+
+<?php endif; ?>
+
+</body>
+</html>
